@@ -1,6 +1,6 @@
 NammaPandigai.in | Updating the public website
 
-Extract this ZIP and upload its contents to the current GitHub Pages publishing folder. Keep index.html, CNAME, and assets at the same level. Drag the assets folder itself into GitHub to keep its paths.
+Extract this ZIP and upload its contents to the current GitHub Pages publishing folder. This release uses a flat layout. Upload all files at the same level as index.html in the root of main.
 
 If an older release was uploaded, remove these individual files from the current publishing branch wherever they appear. Uploading this ZIP does not remove existing repository files automatically.
 
