@@ -1,0 +1,13 @@
+NammaPandigai.in | GitHub Pages upload
+
+1. Extract the ZIP. Upload the extracted files and the assets folder to your existing GitHub Pages publishing folder. Keep index.html, CNAME and the three PDFs at the same level as assets. Upload the contents, including .nojekyll, rather than the ZIP itself or an extra enclosing folder.
+2. In the repository, check Settings > Pages. Use your existing publishing source. For a new branch-based setup, choose Deploy from a branch, the branch where you uploaded the files (usually main), and /(root) if you uploaded to the repository root.
+3. Under Custom domain, confirm nammapandigai.in. Keep the included CNAME in the publishing folder for branch-based deployment. If DNS has not yet been connected to GitHub Pages, follow the GitHub custom domain instructions. Enable Enforce HTTPS once available.
+4. After the deployment completes, open https://nammapandigai.in/ and check the three PDF downloads, the flyer, and the enquiry form. Try each product and switch between School / Bulk and Family / Home.
+5. Email enquiry opens a draft addressed to nammapandigai3@gmail.com. The visitor reviews it and presses Send in their email app. Copy enquiry provides a fallback for visitors who prefer webmail or WhatsApp. GitHub Pages does not store enquiries or send messages in the background.
+
+Publishing source
+https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site
+
+Custom domain and DNS
+https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site
