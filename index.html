@@ -15,16 +15,137 @@
 #copy-status:empty { display: none; }
 .helptext a { text-decoration: underline; overflow-wrap: anywhere; }
 #book .preview img { max-height: 510px; object-fit: contain; }
-</style></head><body><div class="top">🌾 Pongal 2027 • School bulk enquiries • DIY cultural learning • Chennai pilot</div><nav class="nav"><div class="navinner"><a class="brand" href="#home"><img alt="Approved NammaPandigai logo featuring two sisters and Tamil Nadu gopuram" src="nammapandigai-approved-logo.webp"/><div><div class="brandname">Namma<span>Pandigai.in</span></div><small>நம்ம பண்டிகை • Our Traditions. Their Memories.</small></div></a><div class="links"><a href="#kits">Explorer Kits</a><a href="#decor">School Décor</a><a href="#book">Storybook</a><a href="#quote">School Quote</a><a href="#festivals">Future Festivals</a></div><a class="btn mobilebtn" href="#quote">Enquire</a></div></nav>
-<section class="hero" id="home"><div class="wrap herogrid"><div><span class="eyebrow">✨ Born in Tamil Nadu • Made for new generations</span><h1>Make Pongal <em>a celebration children create.</em></h1><p>Meet Keerthi &amp; Bhavya's <strong>Kutty Pongal Explorer</strong> — a joyful mix of cultural storytelling, puzzles, pottery painting, kolam and DIY decorations. Designed for schools and family celebrations.</p><div class="cta"><a class="btn" href="#kits">Explore the kits</a><a class="btn light" href="#quote">Request a school quote</a></div><p class="note">Pongal 2027 pilot collection. Prices shown are indicative targets and not a live retail offer.</p></div><img alt="Illustrative Pongal craft box and activity display" src="explorer-box.webp"/></div></section>
+</style><style id="pongal-celebration">
+/* Pongal celebration styling */
+:root { --festival-green: #234932; --festival-gold: #f4b537; }
+
+.top {
+  background: var(--festival-green);
+  color: #fff8df;
+}
+.nav { background: #fffcf3; }
+.navinner { padding-block: 5px; gap: 16px; }
+.brand { min-width: 0; }
+.brand img { width: 220px; height: 147px; flex: none; }
+.links { flex-wrap: wrap; justify-content: flex-end; gap: 10px clamp(12px, 2vw, 24px); }
+
+.hero {
+  position: relative;
+  background:
+    radial-gradient(ellipse at 82% 17%, #ffe29a 0, transparent 52%),
+    linear-gradient(120deg, #fffaf0, #ffebd2 58%, #fff4da);
+}
+.hero::before {
+  content: "";
+  display: block;
+  height: 14px;
+  background:
+    radial-gradient(circle at 5px 5px, #ef7b24 0 4px, transparent 4.5px) 0 1px / 24px 12px repeat-x,
+    radial-gradient(circle at 5px 5px, #f8bf38 0 4px, transparent 4.5px) 12px 3px / 24px 12px repeat-x,
+    linear-gradient(var(--festival-green), var(--festival-green)) 0 1px / 100% 2px no-repeat;
+}
+.herogrid { gap: clamp(20px, 4vw, 50px); padding-block: clamp(28px, 4vw, 52px); }
+.hero h1 { font-size: clamp(23px, 2.45vw, 32px); letter-spacing: -.042em; line-height: 1.13; }
+.hero h1 em { display: block; color: #a74717; font-size: .78em; letter-spacing: -.03em; margin-top: .12em; }
+.hero .eyebrow { background: #fff9e8; border-color: #e7bd74; color: var(--festival-green); }
+.hero .herogrid > img {
+  border: 1px solid #dba949;
+  box-shadow: 0 0 0 4px #fff9e7, 0 12px 25px #6f4b2030;
+}
+.trust { border-block-color: #edcc89; background: #fffaf0; }
+.section.alt { background: #fff4e2; }
+.card { border-top: 3px solid var(--festival-gold); }
+.card:first-child img { object-fit: contain; background: #fff7e8; }
+#quote, #kits, #decor, #book, #festivals { scroll-margin-top: 168px; }
+
+@media (max-width: 940px) {
+  .nav .links { display: none; }
+  .nav .mobilebtn { display: inline-flex; }
+  .brand img { width: 142px; height: 95px; }
+  .hero .herogrid > img { max-height: none; }
+  #quote, #kits, #decor, #book, #festivals { scroll-margin-top: 115px; }
+}
+@media (max-width: 390px) {
+  .brand img { width: 112px; height: 75px; }
+  .navinner { gap: 9px; }
+  .navinner .mobilebtn { padding-inline: 12px; }
+}
+</style>
+<style>
+.festivalgrid { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 18px; }
+.festivalcard { padding: 0; overflow: hidden; text-align: left; background: #fffaf0; }
+.festivalcard img { display: block; width: 100%; aspect-ratio: 1.4; object-fit: cover; }
+.festivalcard > div { padding: 13px 15px 16px; }
+.festivalcard h3 { color: #761342; margin: 0 0 4px; font-size: 17px; }
+.festivalcard span { color: #536b43; font-weight: 650; }
+.decor-list { display: grid; gap: 8px; padding: 0; margin: 0; list-style: none; }
+.decor-list button { display:flex; justify-content:space-between; gap:12px; width:100%; padding:13px 16px; border:1px solid #f1d9bc; border-radius:12px; background:#fffaf0; color:#652840; cursor:pointer; text-align:left; }
+.decor-list button:hover { border-color:#b26b35; background:#ffeed0; }
+.decor-list strong { white-space:nowrap; }
+@media (max-width: 880px) { .festivalgrid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+</style><style>
+#festivals { padding-block: 26px; }
+.upcoming-combos {
+  border: 1px solid #ead6ac; border-radius: 16px; text-align: center;
+  padding: 24px clamp(28px,13vw,150px);
+  background: #fff5e3 url('upcoming-combos.webp') center / 100% 100% no-repeat;
+}
+.upcoming-combos .heading { font-size: clamp(23px,3vw,33px); margin: 0 0 7px; }
+.upcoming-combos p { margin: 0 auto; max-width: 650px; color: #563e34; line-height: 1.55; }
+@media(max-width: 540px) {
+  .upcoming-combos { padding: 19px 22px; background-image: linear-gradient(#fff8eadc,#fff8eadc), url('upcoming-combos.webp'); }
+}
+</style><style>
+.product-card { display:flex; flex-direction:column; }
+.product-card.card img { height:auto; aspect-ratio:1.27; object-fit:contain; background:#fff7e9; }
+.product-card .cardbody { display:flex; flex:1; flex-direction:column; }
+.product-card .ribbon { align-self:flex-start; }
+.combo-inclusions { margin:8px 0 16px; padding-inline-start:19px; color:#5c4650; font-size:14px; line-height:1.6; }
+.product-card .price { margin-top:auto; }
+.combo-prices { padding:0; list-style:none; }
+.combo-prices li { display:flex; justify-content:space-between; align-items:baseline; gap:9px; }
+.combo-prices strong { white-space:nowrap; color:#822049; }
+</style><style>
+#book .preview { display:grid; place-items:center; min-height: 230px; padding: 14px; }
+#book .preview img { width: min(100%, 260px); height: auto; object-fit: contain; }
+#kits .product-card:nth-child(2) img { background-color:#fff5e1; }
+</style></head><body><div class="top">Namma Ooru Kondattam - DIY Cultural Learning Kit - Festive Vibes</div><nav class="nav"><div class="navinner"><a class="brand" href="#home"><img alt="Approved NammaPandigai logo featuring two sisters and Tamil Nadu gopuram" src="nammapandigai-approved-logo.webp"/><div><div class="brandname">Namma<span>Pandigai.in</span></div><small>நம்ம பண்டிகை • Our Traditions. Their Memories.</small></div></a><div class="links"><a href="#kits">Explorer Kits</a><a href="#decor">Add-on Decors</a><a href="#book">Storybook</a><a href="#quote">Enquiries</a><a href="#festivals">Festivals</a></div><a class="btn mobilebtn" href="#quote">Enquire</a></div></nav>
+<section class="hero" id="home"><div class="wrap herogrid"><div><span class="eyebrow">✨ Born in Tamil Nadu • Made for new generations</span><h1>Let’s make Pongalo Pongal <em>a little more memorable this year</em></h1><p>Meet Keerthi &amp; Bhavya's <strong>Kutty Pongal Explorer</strong> — a joyful mix of cultural storytelling, puzzles, pottery painting, kolam and DIY decorations. Designed for schools and family celebrations.</p><div class="cta"><a class="btn" href="#kits">Explore the kits</a><a class="btn light" href="#quote">Bulk or individual enquiries</a></div><p class="note">Pongal 2027 collection for families and schools.</p></div><img alt="Illustrative Pongal craft box and activity display" src="explorer-box.webp"/></div></section>
 <section class="trust"><div class="wrap trustgrid"><div>📖 Original Tamil cultural stories</div><div>🎨 Hands-on DIY activities</div><div>🏫 Classroom-friendly bulk kits</div><div>📦 Shipping options quoted per order</div></div></section>
-<section class="section" id="kits"><div class="wrap"><div class="center"><span class="tag">First Collection</span><h2 class="heading">Kutty Pongal Explorer 2027</h2><p class="sub">Explore stories, puzzles, clay-pot painting, classroom décor and a seed-ball activity to grow a plant after Pongal.</p></div><div class="cards"><article class="card"><img alt="Cover of Keerthi and Bhavya’s Pongal Adventure" src="storybook-cover.webp"/><div class="cardbody"><span class="ribbon">Best for schools • 30+ students</span><h3>School Explorer Mini</h3><p>Illustrated activities, paper puzzle, kolam challenge, Pongal symbol cards, an Explorer certificate and a plant-a-seed activity prompt.</p><div class="price">₹249 <small>target / student*</small></div><button class="btn" onclick="choose('mini')">Select for quote</button></div></article><article class="card"><img alt="Kutty Pongal Explorer clay painting, storybook and puzzle display" src="explorer-box.webp"/><div class="cardbody"><span class="ribbon">Popular hands-on option</span><h3>Clay Pot Explorer</h3><p>Storybook, puzzle, mini decorative clay pot, child-suitable paint and brush, kolam craft, certificate and a seed-ball planting activity.</p><div class="price">₹499 <small>target / student*</small></div><button class="btn" onclick="choose('classic')">Select for quote</button></div></article><article class="card"><img alt="Illustration of complete Pongal-themed classroom celebration display" src="school-display.webp"/><div class="cardbody"><span class="ribbon">Reusable classroom setting</span><h3>Add-on Decors</h3><p>Garlands, wall hangings, Tamil bunting, certificate display, optional kolam powder and a keepsake fridge magnet.</p><div class="price">₹999 <small>target / classroom*</small></div><button class="btn" onclick="choose('decor')">Select décor for enquiry</button></div></article></div></div></section>
+<section class="section" id="kits"><div class="wrap"><div class="center"><span class="tag">First Collection</span><h2 class="heading">Kutty Pongal Explorer 2027</h2><p class="sub">Explore stories, puzzles, clay-pot painting, classroom décor and a seed-ball activity to grow a plant after Pongal.</p></div><div class="cards"><article class="card product-card">
+  <img src="combo-school-mini.webp" alt="School Explorer Mini storybook, paper puzzle, decorative Pongal pot and branded Explorer Certificate">
+  <div class="cardbody">
+    <span class="ribbon">Ages over 3 years</span>
+    <h3>School Explorer Mini</h3>
+    <ul class="combo-inclusions"><li>Storybook with activities</li><li>Pongal Décor with decorative pot</li><li>Pongal Paper Puzzle</li><li>NammaPandigai Pongal Explorer Certificate</li></ul>
+    <div class="price">₹299 <small>per combo</small></div>
+    <button class="btn" type="button" onclick="choose('mini')">Enquire about this combo</button>
+  </div>
+</article><article class="card product-card">
+  <img src="explorer-box.webp" alt="Kutty Explorer combo illustration">
+  <div class="cardbody">
+    <span class="ribbon">Ages 3–6 years</span>
+    <h3>Kutty Explorer</h3>
+    <ul class="combo-inclusions"><li>Clay Pot + Paint</li><li>Storybook with activities</li><li>Pongal Decor</li><li>Pongal Paper Puzzle</li><li>Pongal Kolam Stencils</li><li>Seed Ball</li><li>Pongal Explorer Certificate</li></ul>
+    <div class="price">₹499 <small>per combo</small></div>
+    <button class="btn" type="button" onclick="choose('classic')">Enquire about this combo</button>
+  </div>
+</article><article class="card product-card">
+  <img src="combo-decor.webp" alt="Pongal wall hangings, thoran, banner, fridge magnet, balloons and kolam powder">
+  <div class="cardbody">
+    <span class="ribbon">Individual décor items</span>
+    <h3>Add-on Decors</h3>
+    <ul class="combo-inclusions combo-prices"><li><span>Pongal Wall Hangings</span><strong>₹199</strong></li><li><span>Pongal Thoran</span><strong>₹199</strong></li><li><span>Pongal Banner (Tamil / English)</span><strong>₹199</strong></li><li><span>Pongal Fridge Magnets</span><strong>₹199</strong></li><li><span>Pongal Balloons</span><strong>₹99</strong></li><li><span>Pongal Kolam Powder</span><strong>₹199</strong></li></ul>
+    <div class="price"><small>Starts from</small> ₹99</div>
+    <button class="btn" type="button" onclick="choose('decor')">Enquire about décor</button>
+  </div>
+</article></div></div></section>
 <section class="section alt" id="book">
   <div class="wrap split">
     <div>
-      <h2 class="heading">Keerthi &amp; Bhavya’s Pongal Adventure</h2>
-      <p>Follow the sisters as Patti tells them about the four days of Pongal. They decorate their home, draw a kolam, share a family feast and plant a seed ball to grow a new plant.</p>
-      <ul class="check"><li>12-page illustrated A5 print edition in Tamil and English</li><li>Free two-page preview</li><li>12-piece picture puzzle featuring Keerthi and Bhavya with Clay Pot Explorer</li></ul>
+      <h2 class="heading">Keerthi &amp; Bhavya Celebrate Pongal</h2>
+      <p>Join sisters Keerthi and Bhavya as they travel to celebrate the harvest festival with their extended family. They clean the house, hang a festive thoran, draw a kolam and sit down together for a family virundhu. At the end, the sisters plant a seed ball and discover how they can grow something of their own.</p>
+      <ul class="check"><li>12-page illustrated A5 print edition in Tamil and English</li><li>Free two-page preview</li><li>Exciting activities inside, including a Pongal picture challenge</li></ul>
       <div class="cta">
         <a class="btn" href="Keerthi_Bhavya_Pongal_Storybook_A5.pdf" download>Download free 2-page preview</a>
         <a class="btn light" href="#kits">Choose a kit or décor plan</a>
@@ -33,29 +154,43 @@
 
       </div>
     </div>
-    <div class="preview"><img src="storybook-cover.webp" alt="Keerthi and Bhavya’s bilingual Pongal storybook cover"></div>
+    <div class="preview"><img src="storybook-product.webp" alt="Keerthi and Bhavya’s Pongal Adventure storybook"></div>
   </div>
 </section>
-<section class="section" id="decor"><div class="wrap"><div class="center"><span class="tag">Bring Tamil traditions into the classroom</span><h2 class="heading">Add-on Decors for Pongal</h2><p class="sub">One set for the whole school or classroom, with matching festival symbols and simple DIY installation.</p></div><div class="split"><img alt="Illustrated classroom wall backdrop, garlands, hanging characters and activity table" src="school-display.webp"/><div><h3 style="color:#7a153d;font-size:26px">What’s included</h3><ul class="check"><li>Tamil and English Pongal banner</li><li>Garlands, wall hangings and festival cutouts</li><li>Certificate and certificate display materials</li><li>Kolam stencil and optional kolam powder</li><li>Photo magnet for fridge décor</li></ul><p class="note">All props shown are design concepts. Actual materials, dimensions, safety and cost depend on prototype and vendor quotations.</p><a class="btn gold" href="#quote">Ask about decor bundles</a></div></div></div></section>
-<section class="section" id="festivals"><div class="wrap"><div class="center"><span class="tag">Beyond Pongal</span><h2 class="heading">Our traditions, every season</h2><p class="sub">NammaPandigai celebrates Tamil culture throughout the year. Pongal is our first pilot collection; future themes below are concepts, not products available to order yet.</p></div><div class="festivalgrid"><div class="festivalcard"><div style="font-size:40px">🌾</div><strong>Pongal 2027</strong><span>First collection • schools &amp; families</span></div><div class="festivalcard"><div style="font-size:40px">🌼</div><strong>Tamil New Year</strong><span>Puthandu discovery and celebration kits • planned</span></div><div class="festivalcard"><div style="font-size:40px">🪔</div><strong>Karthigai Deepam</strong><span>Storytelling &amp; decoration activities • planned</span></div></div></div></section><section class="section alt" id="quote">
+<section class="section" id="decor">
+  <div class="wrap">
+    <div class="center"><h2 class="heading">Add-on Decors</h2><p class="sub">Choose individual items for a Pongal celebration at home or at school. Prices vary by size and availability.</p></div>
+    <div class="split"><img alt="Pongal décor items arranged together" src="combo-decor.webp" loading="lazy"/>
+      <div><ul class="decor-list"><li><button type="button" onclick="choose('decor', 'wall')"><span>Pongal Wall Hangings</span><strong>₹199</strong></button></li><li><button type="button" onclick="choose('decor', 'thoran')"><span>Pongal Thoran</span><strong>₹199</strong></button></li><li><button type="button" onclick="choose('decor', 'banner')"><span>Pongal Banner (Tamil / English)</span><strong>₹199</strong></button></li><li><button type="button" onclick="choose('decor', 'magnet')"><span>Pongal Fridge Magnets</span><strong>₹199</strong></button></li><li><button type="button" onclick="choose('decor', 'balloons')"><span>Pongal Balloons</span><strong>₹99</strong></button></li><li><button type="button" onclick="choose('decor', 'kolam')"><span>Pongal Kolam Powder</span><strong>₹199</strong></button></li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="section alt" id="festivals">
+  <div class="wrap">
+    <div class="upcoming-combos">
+      <h2 class="heading">Festival combos are getting ready</h2>
+      <p>Tamil New Year, Chithirai Festival, Aadi Perukku, Bommai Kolu, Deepavali, Karthigai Deepam and more.</p>
+    </div>
+  </div>
+</section><section class="section alt" id="quote">
   <div class="wrap">
     <div class="center">
-      <h2 class="heading">School and family enquiries</h2>
-      <p class="sub">Choose a plan and quantity, then send your enquiry. Puzzles, cutouts and labels are supplied with the applicable confirmed kit or décor order.</p>
+      <h2 class="heading">Bulk or Individual Enquiries</h2>
+      <p class="sub">Choose an individual or bulk enquiry. Select School Explorer Mini, Kutty Explorer, or Add-on Decors only. You can also add a décor item to either combo. Enter your quantities and email us to confirm availability and delivery.</p>
     </div>
     <form id="enquiry-form" class="quote">
       <div aria-label="Enquiry type" class="tabs" role="group">
-        <button class="active" data-audience="school" type="button" aria-pressed="true">🏫 School / Bulk</button>
-        <button data-audience="home" type="button" aria-pressed="false">🏡 Family / Home</button>
+        <button class="active" data-audience="school" type="button" aria-pressed="true">Bulk</button>
+        <button data-audience="home" type="button" aria-pressed="false">Individual</button>
       </div>
       <div class="fields">
-        <div class="field"><label for="kind">Product</label><select id="kind">
-          <option value="mini">School Explorer Mini · ₹249*</option>
-          <option value="classic">Clay Pot Explorer · ₹499*</option>
-          <option value="decor">Add-on Decors · ₹999*</option>
+        <div class="field"><label for="kind">Choose a combo or décor only</label><select id="kind">
+          <option value="mini">School Explorer Mini · ₹299 per combo</option>
+          <option value="classic">Kutty Explorer · ₹499 per combo</option>
+          <option value="decor">Add-on Decors only · from ₹99</option>
         </select></div>
-        <div class="field"><label for="students" id="quantitylabel">Number of students</label>
-          <input id="students" type="number" min="1" max="2000" step="1" value="40" inputmode="numeric" required></div>
+        <div class="field" id="kitqty-field"><label for="students">Number of combos</label>
+          <input id="students" type="number" min="1" max="2000" step="1" value="1" inputmode="numeric" required></div>
         <div class="field"><label for="school" id="namelabel">School / coordinator name</label>
           <input id="school" autocomplete="name" placeholder="School name and coordinator"></div>
         <div class="field"><label for="delivery">Delivery area / PIN code</label>
@@ -66,24 +201,22 @@
           <input id="contact" type="tel" inputmode="tel" autocomplete="tel"></div>
         <div class="field"><label for="email">Reply email (optional)</label>
           <input id="email" type="email" autocomplete="email"></div>
-        <div class="field" id="decoradd-field"><label for="decoradd">Add décor bundles to this kit enquiry</label>
-          <select id="decoradd"><option value="no">No</option><option value="yes">Yes · ₹999 per bundle*</option></select></div>
-        <div class="field" id="decorqty-field" hidden><label for="decorqty">Additional décor bundles</label>
+        <div class="field"><label for="decoradd" id="decorlabel">Add a décor item (optional)</label>
+          <select id="decoradd"><option value="" id="decor-placeholder">No add-on</option><option value="wall">Pongal Wall Hangings · ₹199</option><option value="thoran">Pongal Thoran · ₹199</option><option value="banner">Pongal Banner (Tamil / English) · ₹199</option><option value="magnet">Pongal Fridge Magnets · ₹199</option><option value="balloons">Pongal Balloons · ₹99</option><option value="kolam">Pongal Kolam Powder · ₹199</option></select></div>
+        <div class="field" id="decorqty-field" hidden><label for="decorqty">Décor item quantity</label>
           <input id="decorqty" type="number" min="1" max="2000" step="1" value="1" inputmode="numeric" disabled required></div>
-        <div class="field" id="kolam-field" hidden><label for="kolam">Optional kolam powder</label>
-          <select id="kolam" disabled><option value="No preference">No preference</option><option value="Please quote separately">Please quote separately</option><option value="No powder needed">No powder needed</option></select></div>
         <div class="field notes-field"><label for="notes">Notes or special requests (optional)</label>
-          <textarea id="notes" rows="3" placeholder="Class level or requests for puzzles, cutouts, labels or seed-ball activities"></textarea></div>
+          <textarea id="notes" rows="3" placeholder="Add your class or group details, décor preferences, or other requests."></textarea></div>
       </div>
-      <div class="pricebox"><div><strong id="estimate" aria-live="polite">₹9,960</strong><small>Indicative subtotal · quotation required</small></div><span aria-hidden="true">🌾</span></div>
+      <div class="pricebox"><div><strong id="estimate" aria-live="polite">₹299</strong><small>Estimated subtotal</small></div><span aria-hidden="true">🌾</span></div>
       <div class="ctabar"><button class="btn" id="copyquote" type="button">Copy enquiry</button><button class="btn gold" id="sharequote" type="submit">Email enquiry</button></div>
       <p id="copy-status" role="status"></p>
       <textarea id="copy-fallback" aria-label="Enquiry text to copy" rows="6" hidden readonly></textarea>
-      <p class="helptext">Email enquiry opens a draft to <a href="mailto:nammapandigai3@gmail.com">nammapandigai3@gmail.com</a>. Press Send in your email app.</p>
-      <p class="note">*Pilot target prices. Please confirm final inclusions, availability, GST and delivery in your quotation. No payment is collected here.</p>
+      <p class="helptext">Review your enquiry draft before sending it to <a href="mailto:nammapandigai3@gmail.com">nammapandigai3@gmail.com</a>. The draft opens in your email app.</p>
+      <p class="note">Décor prices vary by size and availability. Confirm final pricing and delivery by email.</p>
     </form>
   </div>
 </section>
-<section class="section" id="preorder"><div class="wrap split"><div><span class="tag">Easy to share</span><h2 class="heading">Preorder flyer for school coordinators &amp; parents</h2><p class="sub" style="margin-left:0">Share the visual on WhatsApp, Instagram Stories or your school community. For launch, collect enquiries first and issue a written quotation once supplier costs are verified.</p><div class="cta"><a class="btn" download="" href="whatsapp-preorder-flyer.webp">Download WhatsApp flyer</a><button class="btn light" onclick="copyPitch()">Copy pitch message</button></div></div><div class="preview"><img alt="NammaPandigai Pongal 2027 preorder poster" src="whatsapp-preorder-flyer.webp"/></div></div></section>
+<section class="section" id="preorder"><div class="wrap split"><div><span class="tag">Easy to share</span><h2 class="heading">Preorder flyer for school coordinators &amp; parents</h2><p class="sub" style="margin-left:0">Share the visual on WhatsApp, Instagram Stories or your school community. For launch, collect enquiries first and issue a written quotation once supplier costs are verified.</p><div class="cta"><a class="btn" download="" href="whatsapp-preorder-flyer.webp">Download WhatsApp flyer</a></div></div><div class="preview"><img alt="NammaPandigai Pongal 2027 preorder poster" src="whatsapp-preorder-flyer.webp"/></div></div></section>
 <footer class="footer"><div class="footerinner"><div><h2>NammaPandigai.in | நம்ம பண்டிகை</h2><p>Our Traditions. Their Memories.<br/>Celebration learning rooted in Tamil Nadu — beginning with the Kutty Pongal Explorer 2027 school and home collection.</p><p>© NammaPandigai pilot concept • Chennai, India<br/>Enquiries: <a href="mailto:nammapandigai3@gmail.com">nammapandigai3@gmail.com</a></p></div><div><h3>Pongal 2027 enquiries</h3><p>Contact us for sample availability, final prices, delivery and bulk orders. Product illustrations show design concepts.</p></div></div></footer>
 <a aria-label="Go to enquiry form" class="floatwa" href="#quote">💬 Enquire</a></body></html>

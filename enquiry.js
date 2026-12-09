@@ -2,9 +2,16 @@
 
 const businessEmail = 'nammapandigai3@gmail.com';
 const products = {
-  mini: { label: 'School Explorer Mini', price: 249 },
-  classic: { label: 'Clay Pot Explorer', price: 499 },
-  decor: { label: 'Add-on Decors', price: 999 }
+  mini: { label: 'School Explorer Mini', price: 299 },
+  classic: { label: 'Kutty Explorer', price: 499 }
+};
+const decorItems = {
+  wall: { label: 'Pongal Wall Hangings', price: 199 },
+  thoran: { label: 'Pongal Thoran', price: 199 },
+  banner: { label: 'Pongal Banner (Tamil / English)', price: 199 },
+  magnet: { label: 'Pongal Fridge Magnets', price: 199 },
+  balloons: { label: 'Pongal Balloons', price: 99 },
+  kolam: { label: 'Pongal Kolam Powder', price: 199 }
 };
 const money = new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0
@@ -12,89 +19,69 @@ const money = new Intl.NumberFormat('en-IN', {
 const field = id => document.getElementById(id);
 const form = field('enquiry-form');
 let audience = 'school';
-let previousProduct = field('kind').value;
 
 function syncEnquiry() {
-  const kind = field('kind').value;
-  const isDecor = kind === 'decor';
-  const addDecor = !isDecor && field('decoradd').value === 'yes';
-  const showKolam = isDecor || addDecor;
+  const product = products[field('kind').value];
+  const decorOnly = !product;
+  const item = decorItems[field('decoradd').value];
 
-  field('quantitylabel').textContent = isDecor
-    ? 'Number of décor bundles'
-    : audience === 'home' ? 'Number of kits' : 'Number of students';
-  field('decoradd-field').hidden = isDecor;
-  field('decoradd').disabled = isDecor;
-  field('decorqty-field').hidden = !addDecor;
-  field('decorqty').disabled = !addDecor;
-  field('kolam-field').hidden = !showKolam;
-  field('kolam').disabled = !showKolam;
+  field('kitqty-field').hidden = decorOnly;
+  field('students').disabled = decorOnly;
+  field('decorlabel').textContent = decorOnly ? 'Choose a décor item' : 'Add a décor item (optional)';
+  field('decoradd').required = decorOnly;
+  field('decor-placeholder').textContent = decorOnly ? 'Select an item' : 'No add-on';
+  field('decorqty-field').hidden = !item;
+  field('decorqty').disabled = !item;
 
-  const quantity = field('students').valueAsNumber;
-  const bundles = addDecor ? field('decorqty').valueAsNumber : 0;
-  const product = products[kind];
-  const total = quantity * product.price + bundles * products.decor.price;
+  const comboQuantity = product ? field('students').valueAsNumber : 0;
+  const decorQuantity = item ? field('decorqty').valueAsNumber : 0;
+  const total = comboQuantity * (product?.price ?? 0) + decorQuantity * (item?.price ?? 0);
   const validQuantity = field('students').validity.valid && field('decorqty').validity.valid;
-  field('estimate').textContent = validQuantity ? money.format(total) : 'Enter a valid quantity';
-  return { product, quantity, bundles, showKolam, total };
+  field('estimate').textContent = decorOnly && !item ? 'Select a décor item' :
+    validQuantity ? money.format(total) : 'Enter a valid quantity';
+  return { product, item, comboQuantity, decorQuantity, total };
 }
 
 function setAudience(next) {
-  if (next !== audience) {
-    const quantity = field('students');
-    if (field('kind').value !== 'decor' &&
-        quantity.value === (audience === 'school' ? '40' : '1')) {
-      quantity.value = next === 'home' ? '1' : '40';
-    }
-    audience = next;
-  }
+  audience = next;
   document.querySelectorAll('[data-audience]').forEach(button => {
     const selected = button.dataset.audience === audience;
     button.classList.toggle('active', selected);
     button.setAttribute('aria-pressed', String(selected));
   });
-  field('namelabel').textContent = audience === 'home'
-    ? 'Your name' : 'School / coordinator name';
-  field('school').placeholder = audience === 'home'
-    ? 'Name of parent / family' : 'School name and coordinator';
-  syncEnquiry();
+  field('namelabel').textContent = audience === 'home' ? 'Your name' : 'School / organisation contact';
+  field('school').placeholder = audience === 'home' ? 'Your name' : 'School / organisation and contact name';
 }
 
-function selectProduct(kind) {
-  if (kind !== previousProduct && (kind === 'decor' || previousProduct === 'decor')) {
-    field('students').value = kind === 'decor' || audience === 'home' ? '1' : '40';
-  }
+function choose(kind, decorKey) {
   field('kind').value = kind;
-  previousProduct = kind;
+  if (decorKey) field('decoradd').value = decorKey;
   syncEnquiry();
-}
-
-function choose(kind) {
-  selectProduct(kind);
   location.hash = 'quote';
-  field('kind').focus({ preventScroll: true });
+  field(kind === 'decor' ? 'decoradd' : 'kind').focus({ preventScroll: true });
 }
 
 function enquiry() {
   const quote = syncEnquiry();
   const valueOrDash = id => field(id).value.trim() || '—';
   const lines = [
-    'Vanakkam! I would like a quote for NammaPandigai.in’s Kutty Pongal Explorer 2027.',
+    'Vanakkam NammaPandigai team,',
     '',
-    'Enquiry type: ' + (audience === 'home' ? 'Family / Home' : 'School / Bulk'),
+    'I’d like to enquire about the following items from your Pongal 2027 collection.',
+    '',
+    'Enquiry type: ' + (audience === 'home' ? 'Individual' : 'Bulk'),
     'Name: ' + valueOrDash('school'),
     'Reply email: ' + valueOrDash('email'),
     'Contact number: ' + valueOrDash('contact'),
     'Delivery area / PIN: ' + valueOrDash('delivery'),
     'Preferred date: ' + valueOrDash('eventdate'),
-    'Product: ' + quote.product.label,
-    field('quantitylabel').textContent + ': ' + quote.quantity
+    'Product: ' + (quote.product?.label ?? 'Add-on Decors only')
   ];
-  if (field('kind').value !== 'decor') lines.push('Additional décor bundles: ' + quote.bundles);
-  if (quote.showKolam) lines.push('Optional kolam powder: ' + valueOrDash('kolam'));
+  if (quote.product) lines.push('Combos: ' + quote.comboQuantity + ' × ' + money.format(quote.product.price));
+  if (quote.item) lines.push('Décor item: ' + quote.item.label + ' — ' + quote.decorQuantity + ' × ' + money.format(quote.item.price));
   lines.push('Notes: ' + valueOrDash('notes'),
-    'Indicative subtotal: ' + money.format(quote.total),
-    '', 'Please confirm inclusions, final pricing, tax and delivery.');
+    'Estimated subtotal: ' + money.format(quote.total),
+    '', 'Could you confirm availability, the final price and delivery options for my location?');
   return lines.join('\n');
 }
 
@@ -115,19 +102,11 @@ async function copyText(message, status, fallback) {
   }
 }
 
-function copyPitch() {
-  copyText('Vanakkam! Explore NammaPandigai.in’s Kutty Pongal Explorer 2027. ' +
-    'Discover a bilingual storybook, 12-piece puzzle, kolam, clay-pot painting, décor and a grow-a-plant activity. ' +
-    'For school or family enquiries, email ' + businessEmail + '.');
-}
-
 document.querySelectorAll('[data-audience]').forEach(button => {
   button.addEventListener('click', () => setAudience(button.dataset.audience));
 });
-field('kind').addEventListener('change', event => selectProduct(event.target.value));
-form.addEventListener('input', event => {
-  if (event.target.id !== 'kind') syncEnquiry();
-});
+form.addEventListener('input', syncEnquiry);
+form.addEventListener('change', syncEnquiry);
 
 field('copyquote').addEventListener('click', () => {
   if (form.reportValidity()) copyText(enquiry(), field('copy-status'), field('copy-fallback'));
@@ -135,7 +114,7 @@ field('copyquote').addEventListener('click', () => {
 form.addEventListener('submit', event => {
   event.preventDefault();
   if (!form.reportValidity()) return;
-  const subject = 'NammaPandigai 2027 — ' + (audience === 'home' ? 'Family' : 'School') + ' enquiry';
+  const subject = 'NammaPandigai 2027 — ' + (audience === 'home' ? 'Individual' : 'Bulk') + ' enquiry';
   location.href = 'mailto:' + businessEmail + '?subject=' + encodeURIComponent(subject) +
     '&body=' + encodeURIComponent(enquiry());
 });

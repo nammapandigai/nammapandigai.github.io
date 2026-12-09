@@ -1,22 +1,3 @@
-NammaPandigai.in | Updating the public website
-
-Extract this ZIP and upload its contents to the current GitHub Pages publishing folder. This release uses a flat layout. Upload all files at the same level as index.html in the root of main.
-
-If an older release was uploaded, remove these individual files from the current publishing branch wherever they appear. Uploading this ZIP does not remove existing repository files automatically.
-
-- NammaPandigai_Logo_Magnet_Artwork.png
-- NammaPandigai_Pongal_Puzzle_Activities.pdf
-- NammaPandigai_Print_Labels_A4.pdf
-- assets/NammaPandigai_Logo_Magnet_Artwork.png
-- assets/cutouts.webp
-- assets/family-pongal-12-piece-puzzle.webp
-- assets/nammapandigai-logo-print.png
-- assets/pongal-puzzle.webp
-- cutouts.webp
-- family-pongal-12-piece-puzzle.webp
-- nammapandigai-logo-print.png
-- pongal-puzzle.webp
-
-Keep Keerthi_Bhavya_Pongal_Storybook_A5.pdf from this ZIP. It is the two-page public preview. The latest website also keeps the promotional flyer and the plan enquiry.
-
-Removing files from the current branch stops serving them after redeployment. Earlier public commits can still contain those files or the full storybook. Removing them from public commit history is a separate operation.
+PREVIEW ONLY
+Extract the ZIP and open index.html in Chrome or Edge.
+This preview keeps the full storybook and standalone puzzle, cutout and label files out of the package.
