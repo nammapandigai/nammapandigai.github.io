@@ -4,7 +4,7 @@ const businessEmail = 'nammapandigai3@gmail.com';
 const products = {
   mini: { label: 'School Explorer Mini', price: 249 },
   classic: { label: 'Clay Pot Explorer', price: 499 },
-  decor: { label: 'Add-on Decors', price: 1999 }
+  decor: { label: 'Add-on Decors', price: 999 }
 };
 const money = new Intl.NumberFormat('en-IN', {
   style: 'currency', currency: 'INR', maximumFractionDigits: 0
