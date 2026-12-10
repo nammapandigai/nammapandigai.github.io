@@ -1,0 +1,8 @@
+NammaPandigai bilingual FAQ widget
+
+1. Download faq-chatbot.js and put it beside index.html in the GitHub Pages source (the branch and folder shown in Settings → Pages, or your Pages workflow's source).
+2. Add this before </body> in index.html:
+   <script defer src="./faq-chatbot.js"></script>
+3. Commit and publish using your existing GitHub Pages workflow. After deployment, open https://nammapandigai.in/ and click FAQ · உதவி. Check prices, the தமிழ் switch, and the enquiry link on mobile and desktop.
+
+Edit the bilingual answers and keywords in faq-chatbot.js when product details change. Typed questions are matched in the visitor's browser. The widget uses no chatbot API, server, analytics, or storage.
